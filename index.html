@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalorEase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--ai-->
+  <h1>AI POWERED MEAL SUGGESTION</h1>
+<form id="mealForm">
+  <label>Goal:</label>
+  <select id="goal">
+    <option value="lose">Lose Weight</option>
+    <option value="maintain">Maintain Weight</option>
+    <option value="gain">Gain Weight</option>
+  </select>
+
+  <label>Daily Calorie Target:</label>
+  <input type="number" id="calories" placeholder="e.g. 2000" required>
+
+  <button type="submit">Get Meal Plan</button>
+
+  <!-- Chatbot -->
+<button class="chat-btn" id="chat-btn">💬</button>
+
+<div class="chat-window" id="chat-window">
+  <div class="chat-header">CalorieBot</div>
+  <div class="chat-body" id="chat-body">
+    <div class="chat-message bot-msg">
+      Hi there! 👋 I can help you track calories or suggest foods.
+    </div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="user-input" placeholder="Type your message..." />
+    <button  class="btn" id="send-btn">Send</button>
+  </div>
+</div>
+
+
+
+<!-- main-->
+
+  
+
+  <div class="container">
+    <h1>CalorEase: Calorie Tracker</h1>
+
+    <section id="goal-section">
+      <h2>Set Your Goal</h2>
+      <label>Weight (kg): <input type="number" id="weight" /></label>
+      <label>Height (cm): <input type="number" id="height" /></label>
+      <label>Age: <input type="number" id="age" /></label>
+      <label>Gender:
+        <select id="gender">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+      <label>Activity Level:
+        <select id="activity">
+          <option value="1.2">Sedentary</option>
+          <option value="1.375">Light</option>
+          <option value="1.55">Moderate</option>
+          <option value="1.725">Active</option>
+        </select>
+      </label>
+      <label>Goal:
+        <select id="goal">
+          <option value="lose">Lose Weight</option>
+          <option value="maintain">Maintain</option>
+          <option value="gain">Gain Weight</option>
+        </select>
+      </label>
+      <button onclick="calculateGoal()">Calculate Daily Calories</button>
+      <p id="calorie-goal"></p>
+    </section>
+
+    <section id="meal-section">
+      <h2>Log Your Meal</h2>
+      <label>Meal Name: <input type="text" id="meal-name" /></label>
+      <label>Calories: <input type="number" id="meal-calories" /></label>
+      <button onclick="addMeal()">Add Meal</button>
+      <ul id="meal-list"></ul>
+      <p id="total-calories"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+</form>
+
+<div id="mealPlan"></div>
